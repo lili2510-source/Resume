@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дарья Терентьева — Резюме</title>
+
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<button class="music-toggle muted" id="musicToggle" aria-label="Включить музыку" title="Включить музыку">
+  <span class="music-icon">
+    <span class="note-head"></span>
+  </span>
+</button>
+<audio id="bgMusic" src="img/music.mp3" loop preload="auto"></audio>
+
+<svg class="baroque-side baroque-side-left" viewBox="0 0 220 900" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+  <g fill="none" stroke="rgba(180, 150, 90, 0.28)" stroke-width="1.6" stroke-linecap="round">
+    <path d="M40,20 C120,80 40,160 110,240 C160,300 40,380 110,460 C150,510 50,600 110,700 C140,750 60,830 110,900"/>
+    <path d="M20,60 C80,120 20,200 80,280 C120,330 30,420 90,500 C120,540 40,640 90,720 C110,760 50,840 90,900"/>
+    <path d="M70,40 C140,100 70,180 130,260 C170,310 70,400 130,480 C160,520 80,620 130,700 C150,740 90,820 130,900"/>
+  </g>
+  <g fill="none" stroke="rgba(180, 150, 90, 0.22)" stroke-width="1.2">
+    <path d="M100,100 C130,80 160,100 150,140 C140,170 110,160 100,100 Z"/>
+    <path d="M60,220 C90,200 120,220 110,260 C100,290 70,280 60,220 Z"/>
+    <path d="M120,360 C150,340 180,360 170,400 C160,430 130,420 120,360 Z"/>
+    <path d="M70,500 C100,480 130,500 120,540 C110,570 80,560 70,500 Z"/>
+    <path d="M110,640 C140,620 170,640 160,680 C150,710 120,700 110,640 Z"/>
+    <path d="M60,780 C90,760 120,780 110,820 C100,850 70,840 60,780 Z"/>
+  </g>
+</svg>
+
+<svg class="baroque-side baroque-side-right" viewBox="0 0 220 900" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+  <g fill="none" stroke="rgba(180, 150, 90, 0.28)" stroke-width="1.6" stroke-linecap="round">
+    <path d="M180,20 C100,80 180,160 110,240 C60,300 180,380 110,460 C70,510 170,600 110,700 C80,750 160,830 110,900"/>
+    <path d="M200,60 C140,120 200,200 140,280 C100,330 190,420 130,500 C100,540 180,640 130,720 C110,760 170,840 130,900"/>
+    <path d="M150,40 C80,100 150,180 90,260 C50,310 150,400 90,480 C60,520 140,620 90,700 C70,740 130,820 90,900"/>
+  </g>
+  <g fill="none" stroke="rgba(180, 150, 90, 0.22)" stroke-width="1.2">
+    <path d="M120,100 C90,80 60,100 70,140 C80,170 110,160 120,100 Z"/>
+    <path d="M160,220 C130,200 100,220 110,260 C120,290 150,280 160,220 Z"/>
+    <path d="M100,360 C70,340 40,360 50,400 C60,430 90,420 100,360 Z"/>
+    <path d="M150,500 C120,480 90,500 100,540 C110,570 140,560 150,500 Z"/>
+    <path d="M110,640 C80,620 50,640 60,680 C70,710 100,700 110,640 Z"/>
+    <path d="M160,780 C130,760 100,780 110,820 C120,850 150,840 160,780 Z"/>
+  </g>
+</svg>
+
+<nav class="navbar navbar-expand-lg vine-nav">
+  <div class="container">
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
+        <li class="nav-item"><a class="nav-link" href="achievements.html">Достижения</a></li>
+        <li class="nav-item"><a class="nav-link" href="future.html">Планы на будущее</a></li>
+      </ul>
+    </div>
+
+    <svg class="baroque-frame" viewBox="0 0 1100 80" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="baroqueGold" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="rgba(180,150,90,0.0)"/>
+          <stop offset="15%"  stop-color="rgba(180,150,90,0.35)"/>
+          <stop offset="50%"  stop-color="rgba(205,170,105,0.55)"/>
+          <stop offset="85%"  stop-color="rgba(180,150,90,0.35)"/>
+          <stop offset="100%" stop-color="rgba(180,150,90,0.0)"/>
+        </linearGradient>
+      </defs>
+      <path d="M10,40 C180,10 360,10 550,36 C740,10 920,10 1090,40"
+            fill="none" stroke="url(#baroqueGold)" stroke-width="1.6"/>
+      <path d="M100,40 C80,20 40,20 30,44 C22,62 44,72 58,58 C64,50 58,42 50,44"
+            fill="none" stroke="url(#baroqueGold)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M150,36 C132,22 110,28 108,46"
+            fill="none" stroke="url(#baroqueGold)" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M1000,40 C1020,20 1060,20 1070,44 C1078,62 1056,72 1042,58 C1036,50 1042,42 1050,44"
+            fill="none" stroke="url(#baroqueGold)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M950,36 C968,22 990,28 992,46"
+            fill="none" stroke="url(#baroqueGold)" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M550,26 L566,40 L550,54 L534,40 Z"
+            fill="none" stroke="url(#baroqueGold)" stroke-width="1.4"/>
+      <circle cx="550" cy="40" r="3" fill="rgba(205,170,105,0.65)"/>
+    </svg>
+  </div>
+</nav>
+
+<main class="container" style="padding-top: 30px;">
+  <div class="row align-items-center reveal">
+    <div class="col-md-5 text-center mb-4 mb-md-0">
+      <div class="photo-frame">
+        <img src="img/photo.jpg" alt="Фото Дарьи Терентьевой" class="profile-photo">
+      </div>
+    </div>
+    <div class="col-md-7">
+      <h1 class="display-4 font-weight-bold mb-2">
+        Терентьева Дарья Геннадьевна
+      </h1>
+      <p class="text-muted mb-3">03.02.2005 · г. Самара</p>
+      <p class="lead">
+        Студентка 4 курса бакалавриата направления «Менеджмент»,
+        профиль «Цифровой маркетинг».
+      </p>
+      <p class="text-muted">
+        Увлекаюсь понемногу всем.
+        Ищу возможности для развития в своей свере.
+      </p>
+
+      <ul class="list-unstyled contact-list">
+        <li><a href="tel:+79272122886">+7 (927) 212-28-86</a></li>
+        <li><a href="mailto:CheshirAll@yandex.ru">CheshirAll@yandex.ru</a></li>
+        <li><a href="https://vk.ru/milisa_ikotoimi" target="_blank">vk.com/milisa_ikotoimi</a></li>
+      </ul>
+
+      <a href="achievements.html" class="btn btn-glow mt-3">Мои достижения</a>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <section class="mb-5 reveal">
+    <h2 class="mb-4">Обо мне</h2>
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <div class="card glass-card h-100">
+          <div class="card-body">
+            <h5 class="card-title">Образование</h5>
+            <p class="card-text">
+              4 курс бакалавриата, направление «Менеджмент»,
+              профиль «Цифровой маркетинг».
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="card glass-card h-100">
+          <div class="card-body">
+            <h5 class="card-title">Навыки</h5>
+            <p class="card-text">
+              Маркетинг, SMM, аналитика, работа с контентом,
+              коммуникации, основы рекламы.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5 reveal">
+    <h2 class="mb-4">Увлечения и интересы</h2>
+
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card glass-card h-100 hobby-card">
+          <div class="hobby-media media-drawing">
+            <img src="img/drawing.jpg" alt="Рисование" class="hobby-img">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Рисование</h5>
+            <p class="card-text">
+              Люблю рисовать — это способ выразить эмоции и найти
+              вдохновение. В работе помогает чувствовать цвет,
+              форму и композицию.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card glass-card h-100 hobby-card">
+          <div class="hobby-media">
+            <img src="img/space.jpg" alt="Космос" class="hobby-img">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Космос</h5>
+            <p class="card-text">
+              Завораживает масштаб и загадочность космоса.
+              Люблю смотреть на звёзды и читать о Вселенной —
+              это расширяет кругозор и учит мыслить масштабно.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card glass-card h-100 hobby-card">
+          <div class="hobby-media">
+            <img src="img/theatre.jpg" alt="Театр" class="hobby-img">
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Театр</h5>
+            <p class="card-text">
+              Играю в театре — сцена учит уверенности,
+              публичным выступлениям и работе в команде.
+              Эти навыки помогают и в маркетинге.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card glass-card mt-3">
+      <div class="card-body p-4">
+        <h5 class="card-title mb-3">Мини-анкета</h5>
+        <div class="row">
+          <div class="col-md-6">
+            <p class="card-text mb-2"><strong>Город:</strong> Самара</p>
+            <p class="card-text mb-2"><strong>Дата рождения:</strong> 03.02.2005</p>
+            <p class="card-text mb-2"><strong>Образование:</strong> 4 курс, «Менеджмент» (Цифровой маркетинг)</p>
+          </div>
+          <div class="col-md-6">
+            <p class="card-text mb-2"><strong>Любимые занятия:</strong> рисование, театр, космос</p>
+            <p class="card-text mb-2"><strong>Профессиональный интерес:</strong> приода и город</p>
+            <p class="card-text mb-2"><strong>Цель:</strong> работа, которая радует душу и приносит доход</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="text-center py-3 mt-5">
+  <small>© 2026 </small>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
