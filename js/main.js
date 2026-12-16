@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-  // 3D-наклон карточек
+  // ===== 3D-НАКЛОН КАРТОЧЕК =====
   var cards = document.querySelectorAll('.glass-card');
   cards.forEach(function (card) {
     var maxTilt = 6;
@@ -121,13 +121,41 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('scroll', startScrolling, { passive: true });
   window.addEventListener('wheel', startScrolling, { passive: true });
 
-  // ===== ФОНОВАЯ МУЗЫКА =====
+  // ===== АВТОПРОКРУТКА КАРУСЕЛИ В ПЛАНАХ =====
+  if (window.jQuery && jQuery.fn.carousel) {
+    var $plansCarousel = jQuery('#plansCarousel');
+    if ($plansCarousel.length) {
+      $plansCarousel.carousel({
+        interval: 4000,
+        ride: 'carousel',
+        pause: false
+      });
+    }
+  }
+
+  // ===== ФОНОВАЯ МУЗЫКА (НЕПРЕРЫВНО МЕЖДУ СТРАНИЦАМИ) =====
   var musicToggle = document.getElementById('musicToggle');
   var bgMusic = document.getElementById('bgMusic');
 
   if (musicToggle && bgMusic) {
-    var isPlaying = false;
-    var userStopped = false;
+    var STORAGE_KEY = 'bgMusicState';
+
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { saved = {}; }
+
+    var isPlaying = !!saved.playing;
+    var savedTime = typeof saved.time === 'number' ? saved.time : 0;
+    var userStopped = saved.userStopped === true;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          playing: isPlaying,
+          time: bgMusic.currentTime || 0,
+          userStopped: userStopped
+        }));
+      } catch (e) {}
+    }
 
     function updateMusicButton() {
       if (isPlaying) {
@@ -141,18 +169,41 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
-    function startMusicFromBeginning() {
-      if (userStopped) return;
-      try { bgMusic.currentTime = 0; } catch (e) {}
-      bgMusic.volume = 0.35;
-      var p = bgMusic.play();
-      if (p && p.catch) { p.catch(function () {}); }
+    function restoreTime() {
+      if (savedTime > 0 && isFinite(savedTime)) {
+        try {
+          bgMusic.currentTime = savedTime;
+        } catch (e) {}
+      }
     }
 
-    startMusicFromBeginning();
+    function tryPlay() {
+      if (userStopped) return;
+      bgMusic.volume = 0.35;
+      var p = bgMusic.play();
+      if (p && p.catch) {
+        p.catch(function () {});
+      }
+    }
 
+    bgMusic.addEventListener('loadedmetadata', function () {
+      restoreTime();
+      if (isPlaying) tryPlay();
+    });
+
+    if (bgMusic.readyState >= 1) {
+      restoreTime();
+      if (isPlaying) tryPlay();
+    }
+
+    // первый жест пользователя — включить, если ещё не играет
     function firstInteraction() {
-      if (!isPlaying) startMusicFromBeginning();
+      if (!isPlaying && !userStopped) {
+        isPlaying = true;
+        tryPlay();
+        saveState();
+        updateMusicButton();
+      }
       document.removeEventListener('pointerdown', firstInteraction, true);
       document.removeEventListener('keydown', firstInteraction, true);
       document.removeEventListener('touchstart', firstInteraction, true);
@@ -161,21 +212,35 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('keydown', firstInteraction, true);
     document.addEventListener('touchstart', firstInteraction, true);
 
-    bgMusic.addEventListener('ended', function () {
-      if (!userStopped) {
-        try { bgMusic.currentTime = 0; } catch (e) {}
-        var p = bgMusic.play();
-        if (p && p.catch) { p.catch(function () {}); }
-      }
-    });
-
     bgMusic.addEventListener('play', function () {
       isPlaying = true;
       updateMusicButton();
+      saveState();
     });
+
     bgMusic.addEventListener('pause', function () {
       isPlaying = false;
       updateMusicButton();
+      saveState();
+    });
+
+    setInterval(function () {
+      if (isPlaying) {
+        saveState();
+      }
+    }, 1000);
+
+    window.addEventListener('beforeunload', saveState);
+    window.addEventListener('pagehide', saveState);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) saveState();
+    });
+
+    bgMusic.addEventListener('ended', function () {
+      if (!userStopped) {
+        try { bgMusic.currentTime = 0; } catch (e) {}
+        tryPlay();
+      }
     });
 
     musicToggle.addEventListener('click', function (e) {
@@ -185,11 +250,9 @@ document.addEventListener('DOMContentLoaded', function () {
         userStopped = true;
       } else {
         userStopped = false;
-        try { bgMusic.currentTime = 0; } catch (e) {}
-        bgMusic.volume = 0.35;
-        var p = bgMusic.play();
-        if (p && p.catch) { p.catch(function () {}); }
+        tryPlay();
       }
+      saveState();
       updateMusicButton();
     });
 
@@ -197,14 +260,3 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 });
-  // ===== АВТОПРОКРУТКА КАРУСЕЛИ В ПЛАНАХ =====
-  if (window.jQuery && jQuery.fn.carousel) {
-    var $plansCarousel = jQuery('#plansCarousel');
-    if ($plansCarousel.length) {
-      $plansCarousel.carousel({
-        interval: 4000,
-        ride: 'carousel',
-        pause: false
-      });
-    }
-  }
