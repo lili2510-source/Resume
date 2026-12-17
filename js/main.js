@@ -132,25 +132,29 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
   }
-
   // ===== ФОНОВАЯ МУЗЫКА (НЕПРЕРЫВНО МЕЖДУ СТРАНИЦАМИ) =====
   var musicToggle = document.getElementById('musicToggle');
   var bgMusic = document.getElementById('bgMusic');
 
   if (musicToggle && bgMusic) {
     var STORAGE_KEY = 'bgMusicState';
+    bgMusic.loop = true;
+    bgMusic.volume = 0.35;
 
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { saved = {}; }
 
-    var isPlaying = !!saved.playing;
     var savedTime = typeof saved.time === 'number' ? saved.time : 0;
     var userStopped = saved.userStopped === true;
+
+    function isActuallyPlaying() {
+      return !bgMusic.paused && !bgMusic.muted;
+    }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          playing: isPlaying,
+          playing: isActuallyPlaying(),
           time: bgMusic.currentTime || 0,
           userStopped: userStopped
         }));
@@ -158,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function updateMusicButton() {
-      if (isPlaying) {
+      if (isActuallyPlaying()) {
         musicToggle.classList.remove('muted');
         musicToggle.setAttribute('aria-label', 'Выключить музыку');
         musicToggle.setAttribute('title', 'Выключить музыку');
@@ -172,63 +176,76 @@ document.addEventListener('DOMContentLoaded', function () {
     function restoreTime() {
       if (savedTime > 0 && isFinite(savedTime)) {
         try {
-          bgMusic.currentTime = savedTime;
+          if (!bgMusic.duration || savedTime < bgMusic.duration) {
+            bgMusic.currentTime = savedTime;
+          }
         } catch (e) {}
       }
     }
 
+    function removeUnlockListeners() {
+      document.removeEventListener('pointerdown', firstInteraction, true);
+      document.removeEventListener('touchstart', firstInteraction, true);
+      document.removeEventListener('keydown', firstInteraction, true);
+    }
+
     function tryPlay() {
-      if (userStopped) return;
+      if (userStopped) {
+        updateMusicButton();
+        return;
+      }
+      bgMusic.muted = false;
       bgMusic.volume = 0.35;
       var p = bgMusic.play();
-      if (p && p.catch) {
-        p.catch(function () {});
+      if (p && p.then) {
+        p.then(function () {
+          removeUnlockListeners();
+          updateMusicButton();
+          saveState();
+        }).catch(function () {
+          updateMusicButton();
+        });
       }
     }
 
     bgMusic.addEventListener('loadedmetadata', function () {
       restoreTime();
-      if (isPlaying) tryPlay();
-    });
+      if (!userStopped) tryPlay();
+    }, { once: true });
 
     if (bgMusic.readyState >= 1) {
       restoreTime();
-      if (isPlaying) tryPlay();
+      if (!userStopped) tryPlay();
+    } else if (!userStopped) {
+      tryPlay();
     }
 
-    // первый жест пользователя — включить, если ещё не играет
-    function firstInteraction() {
-      if (!isPlaying && !userStopped) {
-        isPlaying = true;
+    // Первый тап/клик в любом месте (кроме самой кнопки ноты) запускает музыку
+    function firstInteraction(e) {
+      if (e && e.target && e.target.closest('#musicToggle')) return;
+      if (!isActuallyPlaying() && !userStopped) {
         tryPlay();
-        saveState();
-        updateMusicButton();
       }
-      document.removeEventListener('pointerdown', firstInteraction, true);
-      document.removeEventListener('keydown', firstInteraction, true);
-      document.removeEventListener('touchstart', firstInteraction, true);
     }
     document.addEventListener('pointerdown', firstInteraction, true);
-    document.addEventListener('keydown', firstInteraction, true);
     document.addEventListener('touchstart', firstInteraction, true);
+    document.addEventListener('keydown', firstInteraction, true);
 
     bgMusic.addEventListener('play', function () {
-      isPlaying = true;
       updateMusicButton();
       saveState();
     });
 
     bgMusic.addEventListener('pause', function () {
-      isPlaying = false;
       updateMusicButton();
       saveState();
     });
 
     setInterval(function () {
-      if (isPlaying) {
+      if (isActuallyPlaying()) {
         saveState();
       }
-    }, 1000);
+    }, 400);
 
     window.addEventListener('beforeunload', saveState);
     window.addEventListener('pagehide', saveState);
@@ -236,24 +253,20 @@ document.addEventListener('DOMContentLoaded', function () {
       if (document.hidden) saveState();
     });
 
-    bgMusic.addEventListener('ended', function () {
-      if (!userStopped) {
-        try { bgMusic.currentTime = 0; } catch (e) {}
-        tryPlay();
-      }
-    });
-
+    // Нажатие на саму кнопку ноты
     musicToggle.addEventListener('click', function (e) {
+      e.preventDefault();
       e.stopPropagation();
-      if (isPlaying) {
+      if (isActuallyPlaying()) {
         bgMusic.pause();
         userStopped = true;
+        saveState();
+        updateMusicButton();
       } else {
         userStopped = false;
+        removeUnlockListeners();
         tryPlay();
       }
-      saveState();
-      updateMusicButton();
     });
 
     updateMusicButton();
